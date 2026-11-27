@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { NgxEchartsDirective, provideEchartsCore } from 'ngx-echarts';
 import * as echarts from 'echarts/core';
 import { BarChart, LineChart } from 'echarts/charts';
@@ -6,9 +6,7 @@ import { GridComponent, TitleComponent, TooltipComponent, LegendComponent } from
 import { CanvasRenderer } from 'echarts/renderers';
 echarts.use([BarChart, LineChart, GridComponent, CanvasRenderer, TitleComponent, TooltipComponent, LegendComponent]);
 import { EChartsCoreOption } from 'echarts/core';
-import { Title } from '@angular/platform-browser';
 import { WeatherResponse } from '../models/weather-model';
-import { Formatter } from '../services/formatter';
 
 @Component({
   imports: [NgxEchartsDirective],
@@ -20,8 +18,6 @@ import { Formatter } from '../services/formatter';
 export class DailyGraph {
   weatherData = input<WeatherResponse>()
   index = input<number>(0)
-
-  formatter = inject(Formatter)
 
   chartOption = computed<EChartsCoreOption>(() => {
     const hour = this.weatherData()?.hourly

@@ -5,31 +5,26 @@
     <p>Error</p>
 }
 @else if (response.value()) {
+    <h4 id="main-par">Weather forecast, {{ currentTime() | date: 'HH:mm' }}</h4>
+    <p id="coordinates">Coordinates: {{ lat() }}, {{ lon() }}</p>
     <div class="main-section-container">
-        <div class="main-section-box">
-            <h4 id="main-par">Today's weather forecast, {{ formatter.formatTime(currentTime()) }}</h4>
-            <p id="coordinates">Coordinates: {{ lat() }}, {{ lon() }}</p>
-
+        <div class="main-section-box" id="now-section-box">
+            <p class="now-today">Now</p>
             <p id="current-temperature">{{ currentTemperature() }} °C</p>
             <p id="current-wc">{{ currentWeatherCode() }}</p>
         </div>
-        <div class="main-section-box">
-            <p id="date"><strong>{{ formatter.formatDateTime(date()[index()]) }} forecast</strong></p>
+        <div class="main-section-box" id="today-section-box">
+            <p class="now-today">Today</p>
             <div class="box-container">
                 <div class="box">
                     <p id="wc">{{ weatherCode() }}</p>
-                    <p class="max-min" id="max"><img id="arrow-icon-up" src="/caret-arrow-up.png" />{{ maxTemperature()[index()] }} °C</p>
-                    <p class="max-min"><img id="arrow-icon-down" src="/down.png" />{{ minTemperature()[index()] }} °C</p>
+                    <p class="max-min" id="max"><img id="arrow-icon-up" src="/caret-arrow-up.png" alt="arrow icon up" />{{ maxTemperature()[0] }} °C</p>
+                    <p class="max-min"><img id="arrow-icon-down" src="/down.png" alt="arrow icon down" />{{ minTemperature()[0] }} °C</p>
                 </div>
                 <div class="box">
-                    @if (precProb()[index()] == null) {
-                        <p id="prec-prob">N/A <img id="raindrop" src="/raindrop.png"></p>
-                    }
-                    @else {
-                        <p id="prec-prob">{{ precProb()[index()] }} % <img id="raindrop" src="/raindrop.png"></p>
-                    }
-                    <p class="rise-set">{{ formatter.formatTime(sunrise()[index()]) }} <img class="rise-set-icon" src="/sunrise.png"></p>
-                    <p class="rise-set">{{ formatter.formatTime(sunset()[index()]) }} <img class="rise-set-icon" src="/sunset.png"></p>
+                    <p id="prec-prob">@if (precProb()[0] == null) {N/A} @else {{{ precProb()[0] }}} % <img id="raindrop" src="/raindrop.png" alt="raindrop"></p>
+                    <p class="rise-set">{{ sunrise()[0] | date: 'HH:mm' }} <img class="rise-set-icon" src="/sunrise.png" alt="sunrise"></p>
+                    <p class="rise-set">{{ sunset()[0] | date: 'HH:mm' }} <img class="rise-set-icon" src="/sunset.png" alt="sunset"></p>
                 </div>
             </div>
         </div>

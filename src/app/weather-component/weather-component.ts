@@ -2,11 +2,11 @@ import { Component, input, signal, inject, computed, ElementRef, viewChild } fro
 import { WeatherService } from '../services/weather-service'
 import { DailyGraph } from '../daily-graph/daily-graph'
 import { Card } from '../card/card'
-import { Formatter } from '../services/formatter'
 import { WeatherCodeMapper } from '../services/wc-mapper'
+import { DatePipe } from '@angular/common';
 
 @Component({
-  imports: [DailyGraph, Card],
+  imports: [DailyGraph, Card, DatePipe],
   selector: 'app-weather-component',
   styleUrl: './weather-component.css',
   templateUrl: './weather-component.html',
@@ -16,7 +16,6 @@ export class WeatherComponent {
   lon = input.required<number>()
   index = signal(0)
 
-  formatter = inject(Formatter)
   weatherCodeMapper = inject(WeatherCodeMapper)
 
   carousel = viewChild<ElementRef<HTMLDivElement>>('carouselContainer')
@@ -27,7 +26,7 @@ export class WeatherComponent {
   response = this.weatherService.getData(this.lat, this.lon)
 
   weatherCode = computed(() =>
-    this.weatherCodeMapper.getWeatherCode(this.response.value()!.daily.weather_code[this.index()]),
+    this.weatherCodeMapper.getWeatherCode(this.response.value()!.daily.weather_code[0]),
   )
   currentWeatherCode = computed(() =>
     this.weatherCodeMapper.getWeatherCode(this.response.value()!.current.weather_code),

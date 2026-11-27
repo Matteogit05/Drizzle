@@ -6,7 +6,7 @@ import { MatDialog } from '@angular/material/dialog'
 import {MatTooltipModule} from '@angular/material/tooltip';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, MatTooltipModule],
+  imports: [RouterOutlet, RouterLink, MatTooltipModule  ],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

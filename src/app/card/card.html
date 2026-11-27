@@ -1,4 +1,10 @@
 @if (weatherData()?.daily) {
+  <p id="week-date"><strong>
+    @if (index() == 0) {Today}
+    @else if (index() == 1) {Tomorrow}
+    @else if (index() <= 6) {{{ weekDate() | date: 'E' }}}
+    @else {{{ weekDate() | date: 'dd/MM' }}}
+  </strong></p>
   <div id="card-style-div">
     <div id="card-div" (click)="onClick()">
       <p><strong>{{ weatherCode() }}</strong></p>
@@ -6,7 +12,7 @@
         <p class="card-div-p">N/A</p>
       }
       @else {
-        <p class="card-div-p">{{ precProb() }} % <img id="raindrop" src="/raindrop.png"></p>
+        <p class="card-div-p">{{ precProb() }} % <img id="raindrop" src="/raindrop.png" alt="raindrop"></p>
       }
       <p class="card-div-p">{{ maxTemperature() }} °C, {{ minTemperature() }} °C</p>
       <div id="button">
@@ -14,5 +20,4 @@
       </div>
     </div>
   </div>
-    <p id="week-date"><strong>{{ weekDate() | date:'dd/MM' }}</strong></p>
 }
