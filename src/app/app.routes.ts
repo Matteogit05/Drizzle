@@ -6,7 +6,7 @@ export const routes: Routes = [
     {
         path: '',
         component: Home,
-        title: 'WeatherApp'
+        title: 'Drizzle'
     },
     {
         path: 'detail/:day',

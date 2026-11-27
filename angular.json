@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "WeatherApp": {
+    "Drizzle": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -54,10 +54,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "WeatherApp:build:production"
+              "buildTarget": "Drizzle:build:production"
             },
             "development": {
-              "buildTarget": "WeatherApp:build:development"
+              "buildTarget": "Drizzle:build:development"
             }
           },
           "defaultConfiguration": "development"

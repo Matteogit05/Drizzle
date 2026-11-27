@@ -1,4 +1,4 @@
-import { Component, input, signal, computed, inject } from '@angular/core';
+import { Component, signal, computed, inject } from '@angular/core';
 import { StorageService } from '../services/storage-service';
 import { WeatherComponent } from '../weather-component/weather-component';
 
@@ -9,7 +9,7 @@ import { WeatherComponent } from '../weather-component/weather-component';
   templateUrl: './home.html',
 })
 export class Home {
-  protected readonly title = signal('WeatherApp');
+  protected readonly title = signal('Drizzle');
   sessionStorage = inject(StorageService)
 
   now: Date = new Date()

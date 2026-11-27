@@ -1,6 +1,6 @@
-# WeatherApp
+# Drizzle
 
-WeatherApp is a simple web-app where you can check weather forecast.
+Drizzle is a simple web-app where you can check weather forecast.
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.4.
 
