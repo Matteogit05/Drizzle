@@ -19,8 +19,8 @@ export class WeatherComponent {
   weatherCodeMapper = inject(WeatherCodeMapper)
 
   carousel = viewChild<ElementRef<HTMLDivElement>>('carouselContainer')
-  canScrollLeft = signal(false)
-  canScrollRight = signal(true)
+  canScrollUp = signal(false)
+  canScrollDown = signal(true)
 
   weatherService = inject(WeatherService)
   response = this.weatherService.getData(this.lat, this.lon)
@@ -53,12 +53,12 @@ export class WeatherComponent {
     const cardElement = container.querySelector('app-card') as HTMLElement
     if (!cardElement) return
 
-    const cardWidth = cardElement.offsetWidth
-    const gap = 16
-    const scrollAmount = (cardWidth + gap) * 3 * direction
+    const cardHeight = cardElement.offsetHeight
+    const gap = 12
+    const scrollAmount = (cardHeight + gap) * 3 * direction
 
     container.scrollBy({
-      left: scrollAmount,
+      top: scrollAmount,
       behavior: 'smooth'
     })
   }
@@ -67,8 +67,8 @@ export class WeatherComponent {
     const container = this.carousel()?.nativeElement
     if (!container) return
 
-    this.canScrollLeft.set(container.scrollLeft > 0)
-    const maxScroll = container.scrollWidth - container.clientWidth
-    this.canScrollRight.set(Math.ceil(container.scrollLeft) < maxScroll)
+    this.canScrollUp.set(container.scrollTop > 0)
+    const maxScroll = container.scrollHeight - container.clientHeight
+    this.canScrollDown.set(Math.ceil(container.scrollTop) < maxScroll)
   }
 }

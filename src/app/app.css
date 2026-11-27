@@ -75,7 +75,7 @@ a {
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-between;
-  padding-inline: 400px;
+  padding-inline: clamp(2em, 20vw, 400px);
   align-items: center;
   color: gray;
   height: 4.5em;

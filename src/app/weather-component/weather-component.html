@@ -29,27 +29,22 @@
             </div>
         </div>
     </div>
-}
+    <div class="forecast-layout">
+      <aside class="carousel-sidebar">
+        <h3 class="inter-label">Next 15 days</h3>
+        <div class="carousel-wrapper">
+          <button class="nav-btn" (click)="scrollCarousel(-1)" [disabled]="!canScrollUp()" >&#10094;</button>
+          <div id="card-flex-div" #carouselContainer (scroll)="checkScroll()">
+            @for (d of days; track $index) {
+              <app-card [weatherData]="response.value()" [index]="d" (broadcaster)="receiveIndex($event)" />
+            }
+          </div>
+          <button class="nav-btn" (click)="scrollCarousel(1)" [disabled]="!canScrollDown()" >&#10095;</button>
+        </div>
+      </aside>
 
-<app-daily-graph id="graph" [weatherData]="response.value()" [index]="index()" />
-
-<h3 class="inter-label">Next 15 days</h3>
-
-<div class="carousel-wrapper">
-    <button class="nav-btn" (click)="scrollCarousel(-1)" [disabled]="!canScrollLeft()">&#10094;</button>
-
-    <div id="card-flex-div" #carouselContainer (scroll)="checkScroll()">
-    @if (response.isLoading()) {
-        <p>Data is loading, hold...</p>
-    }
-    @else if (response.error()) {
-        <p>Error</p>
-    }
-    @else if (response.value()) {
-        @for (d of days; track $index) {
-            <app-card [weatherData]="response.value()" [index]="d" (broadcaster)="receiveIndex($event)" />
-        }
-    }
+      <section class="graph-section">
+        <app-daily-graph id="graph" [weatherData]="response.value()" [index]="index()" />
+      </section>
     </div>
-    <button class="nav-btn" (click)="scrollCarousel(1)" [disabled]="!canScrollRight()">&#10095;</button>
-</div>
+}

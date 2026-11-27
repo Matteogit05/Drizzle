@@ -1,7 +1,13 @@
 :host {
-    display: block;
-    flex: 0 0 calc((100% - (16px * 6)) / 7);
-    scroll-snap-align: start;
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  scroll-snap-align: start;
+}
+
+#week-date {
+  font-size: 15px;
+  margin: 0 0 0.35em 0.2em;
 }
 
 #card-style-div {
@@ -17,32 +23,31 @@
   box-sizing: border-box;
   cursor: pointer;
   text-align: left;
-  padding-left: 1em;
+  padding: 0.6em 0.9em;
 }
 
 #card-div:hover {
-    border: 2px solid #83acd3;
+  border: 2px solid #83acd3;
 }
 
 #card-div:active {
   background-color: #83acd3;
 }
 
-.card-div-p {
-  margin-top: -.8em;
-  margin-left: .2em;
-  font-size: 12px;
+#card-div > p:first-child {
+  margin: 0 0 0.45em 0;
+  font-size: 14px;
 }
 
-#week-date {
-  font-size: 16px;
-  margin-bottom: 0.5em;
+.card-div-p {
+  margin: 0.25em 0;
+  font-size: 12px;
 }
 
 #button {
   display: flex;
-  justify-content: right;
-  margin-bottom: -1em;
+  justify-content: flex-end;
+  margin-top: 0.35em;
 }
 
 button {
@@ -50,18 +55,17 @@ button {
   background-color: #83acd3;
   color: white;
   border: none;
-  height: 25px;
+  height: 24px;
+  padding: 0 10px;
   border-radius: 7px;
   transition: 0.2s;
-  margin-bottom: 2em;
   font-family: inherit;
-  margin-right: .8em;
   font-size: 12px;
 }
 
 button:hover {
-    background-color: #2196f3;
-    color: white;
+  background-color: #2196f3;
+  color: white;
 }
 
 #raindrop {

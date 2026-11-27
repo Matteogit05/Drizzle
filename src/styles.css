@@ -1,6 +1,11 @@
-/* You can add global styles to this file, and also import other style files */
+@import '@angular/cdk/overlay-prebuilt.css';
+
+html, body {
+  margin: 0;
+  overflow-x: clip;
+}
+
 body {
     font-family: 'Google Sans Flex', sans-serif;
     background-color: #dfe6f0;
-    margin: 0;
 }
