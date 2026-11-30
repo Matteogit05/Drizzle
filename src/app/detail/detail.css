@@ -41,14 +41,6 @@ h1 {
     font-size: 40px;
 }
 
-#h1-skeleton {
-  background-color: #95cfff;
-  width: 450px;
-  height: 40px;
-  margin-top: -.2em;
-  margin-left: 50px
-}
-
 #wc {
     text-align: center;
     font-size: 25px;
@@ -59,13 +51,6 @@ h1 {
   display: flex;
   justify-content: center;
   margin-top: 3em;
-}
-
-#wc-skeleton {
-  background-color: #ffffff;
-  margin-top: 2em;
-  height: 30px;
-  width: 150px;
 }
 
 .detail-container {
@@ -104,11 +89,54 @@ h1 {
 }
 
 .label-skeleton {
-  background-color: #f1f1f1;
+  position: relative;
+  overflow: hidden;
+  background-color: #e6e6e6;
   border-radius: 50px;
   width: 90px;
   height: 20px;
   margin-top: -.3em;
+}
+
+.label-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.5s infinite ease-in-out;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+#h1-skeleton {
+  background-color: #7cc0f8;
+  width: 450px;
+  height: 40px;
+  margin-top: -.2em;
+  margin-left: 50px;
+}
+
+#wc-skeleton {
+  background-color: #d8dce4;
+  margin-top: 2em;
+  height: 30px;
+  width: 150px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label-skeleton::after {
+    animation: none;
+  }
 }
 
 .label {
