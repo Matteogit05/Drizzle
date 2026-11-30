@@ -1,13 +1,13 @@
 @if (weatherData()?.daily) {
-  <p id="week-date"><strong>
-    @if (index() == 0) {Today}
-    @else if (index() == 1) {Tomorrow}
-    @else if (index() <= 6) {{{ weekDate() | date: 'E' }}}
-    @else {{{ weekDate() | date: 'dd/MM' }}}
-  </strong></p>
   <div id="card-style-div">
     <div id="card-div" (click)="onClick()">
-      <p><strong>{{ weatherCode() }}</strong></p>
+      <p class="week-date"><strong>
+        @if (index() == 0) {Today}
+        @else if (index() == 1) {Tomorrow}
+        @else if (index() <= 6) {{{ weekDate() | date: 'EEEE' }}}
+        @else {{{ weekDate() | date: 'dd/MM' }}}
+      </strong></p>
+      <p class="card-div-p">{{ weatherCode() }}</p>
       @if (precProb() == null) {
         <p class="card-div-p">N/A</p>
       }

@@ -4,9 +4,7 @@
 }
 
 .chart {
-    width: 800px;
-    height: 400px;
-    margin: 0 auto;
-    margin-top: -1em;
-    margin-bottom: 5em;
+    width: 100%;
+    height: 480px;
+    margin: 0;
 }
