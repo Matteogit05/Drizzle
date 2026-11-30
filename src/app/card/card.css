@@ -5,9 +5,9 @@
   scroll-snap-align: start;
 }
 
-#week-date {
-  font-size: 15px;
-  margin: 0 0 0.35em 0.2em;
+.week-date {
+  font-size: 18px;
+  margin: .5em 0;
 }
 
 #card-style-div {
@@ -32,11 +32,6 @@
 
 #card-div:active {
   background-color: #83acd3;
-}
-
-#card-div > p:first-child {
-  margin: 0 0 0.45em 0;
-  font-size: 14px;
 }
 
 .card-div-p {

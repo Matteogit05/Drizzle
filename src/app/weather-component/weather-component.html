@@ -29,17 +29,17 @@
             </div>
         </div>
     </div>
+    <h3 class="inter-label">Next 15 days</h3>
     <div class="forecast-layout">
       <aside class="carousel-sidebar">
-        <h3 class="inter-label">Next 15 days</h3>
         <div class="carousel-wrapper">
-          <button class="nav-btn" (click)="scrollCarousel(-1)" [disabled]="!canScrollUp()" >&#10094;</button>
+          <button class="nav-btn" (click)="scrollCarousel(-1)" [disabled]="!canScrollUp()" ><span class="nav-arrow">&#10094;</span></button>
           <div id="card-flex-div" #carouselContainer (scroll)="checkScroll()">
             @for (d of days; track $index) {
               <app-card [weatherData]="response.value()" [index]="d" (broadcaster)="receiveIndex($event)" />
             }
           </div>
-          <button class="nav-btn" (click)="scrollCarousel(1)" [disabled]="!canScrollDown()" >&#10095;</button>
+          <button class="nav-btn" (click)="scrollCarousel(1)" [disabled]="!canScrollDown()" ><span class="nav-arrow">&#10095;</span></button>
         </div>
       </aside>
 
