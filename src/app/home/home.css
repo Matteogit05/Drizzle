@@ -3,35 +3,3 @@
     justify-content: center;
     text-align: center;
 }
-
-h1 {
-  font-size: 60px;
-}
-
-h4 {
-    font-size: 15px;
-    margin-left: 2.6em;
-}
-
-#hero-image {
-  height: 150px;
-  margin: 2em 0 3em 0;
-}
-
-#container-header {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  justify-content: space-between;
-  background-color: #1d85d6;
-  color: white;
-  margin-top: 9em;
-  margin-inline: 2em;
-  border-radius: 20px;
-    padding-inline: 6em;
-}
-
-.box-header {
-  display: flex;
-  align-items: center;
-}

@@ -105,7 +105,7 @@ export class Detail {
     this.detailedResponse$
       .pipe(
         tap(() => this.isLoading.set(true)),
-        //debounceTime(2000),
+        debounceTime(800),
         switchMap(() => this.weatherService.getDetailDataObs(this.lat, this.lon, this.date))
       )
       .subscribe((value) => {

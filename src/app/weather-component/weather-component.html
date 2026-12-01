@@ -5,9 +5,12 @@
     <p>Error</p>
 }
 @else if (response.value()) {
-    <h4 id="main-par">Weather forecast, {{ currentTime() | date: 'HH:mm' }}</h4>
-    <p id="coordinates">Coordinates: {{ lat() }}, {{ lon() }}</p>
     <div class="main-section-container">
+        <div class="main-section-box" id="welcome-section-box">
+          <h1>Welcome</h1>
+          <h4 id="main-par">Weather forecast, {{ currentTime() | date: 'HH:mm' }}</h4>
+          <p id="coordinates">Coordinates: {{ lat() }}, {{ lon() }}</p>
+        </div>
         <div class="main-section-box" id="now-section-box">
             <p class="now-today">Now</p>
             <p id="current-temperature">{{ currentTemperature() }} °C</p>
