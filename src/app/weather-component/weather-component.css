@@ -12,13 +12,13 @@ h1 {
 #main-par {
     text-align: left;
     font-size: 15px;
-    margin: 3em 0 0 .5em;
+    margin: 3em 0 .7em .5em;
 }
 
-#coordinates {
+.coordinates {
     text-align: left;
-    font-size: 8px;
-    margin: 0 0 0 1em;
+    font-size: 9px;
+    margin: -.2em 0 0 1em;
 }
 
 :host {
@@ -167,7 +167,7 @@ h1 {
 .inter-label {
   font-size: 30px;
   text-align: center;
-  margin: 5em 0 1em 0;
+  margin: -2em 0 1em 0;
 }
 
 .carousel-wrapper {

@@ -1,4 +1,7 @@
 export interface WeatherResponse{
+  latitude: number
+  longitude: number
+  elevation: number
   daily: {
     sunrise: string[],
     sunset: string[],

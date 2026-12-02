@@ -1,9 +1,10 @@
-import { Component, input, signal, inject, computed, ElementRef, viewChild } from '@angular/core'
+import { Component, input, signal, inject, computed, ElementRef, viewChild, WritableSignal } from '@angular/core'
 import { WeatherService } from '../services/weather-service'
 import { DailyGraph } from '../daily-graph/daily-graph'
 import { Card } from '../card/card'
 import { WeatherCodeMapper } from '../services/wc-mapper'
 import { DatePipe } from '@angular/common';
+import { z } from 'zod'
 
 @Component({
   imports: [DailyGraph, Card, DatePipe],
@@ -25,6 +26,9 @@ export class WeatherComponent {
   weatherService = inject(WeatherService)
   response = this.weatherService.getData(this.lat, this.lon)
 
+  actualLatitude = computed(() => this.response.value()!.latitude)
+  actualLongitude = computed(() => this.response.value()!.longitude)
+  altitude = computed(() => this.response.value()!.elevation)
   weatherCode = computed(() =>
     this.weatherCodeMapper.getWeatherCode(this.response.value()!.daily.weather_code[0]),
   )

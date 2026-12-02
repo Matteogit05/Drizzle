@@ -9,7 +9,9 @@
         <div class="main-section-box" id="welcome-section-box">
           <h1>Welcome</h1>
           <h4 id="main-par">Weather forecast, {{ currentTime() | date: 'HH:mm' }}</h4>
-          <p id="coordinates">Coordinates: {{ lat() }}, {{ lon() }}</p>
+          <p class="coordinates">Weather forecast model: ECMWF IFS</p>
+          <p class="coordinates">Input location: {{ lat() }}, {{ lon() }}. Altitude: {{ altitude() }} m</p>
+          <p class="coordinates">Nearest available coordinates: {{ actualLatitude() }}, {{ actualLongitude() }}</p>
         </div>
         <div class="main-section-box" id="now-section-box">
             <p class="now-today">Now</p>
