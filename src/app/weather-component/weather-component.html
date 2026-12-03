@@ -41,7 +41,7 @@
           <button class="nav-btn" (click)="scrollCarousel(-1)" [disabled]="!canScrollUp()" ><span class="nav-arrow">&#10094;</span></button>
           <div id="card-flex-div" #carouselContainer (scroll)="checkScroll()">
             @for (d of days; track $index) {
-              <app-card [weatherData]="response.value()" [index]="d" (broadcaster)="receiveIndex($event)" />
+              <app-card [weatherData]="data()" [index]="d" (broadcaster)="receiveIndex($event)" />
             }
           </div>
           <button class="nav-btn" (click)="scrollCarousel(1)" [disabled]="!canScrollDown()" ><span class="nav-arrow">&#10095;</span></button>
@@ -49,7 +49,7 @@
       </aside>
 
       <section class="graph-section">
-        <app-daily-graph id="graph" [weatherData]="response.value()" [index]="index()" />
+        <app-daily-graph id="graph" [weatherData]="data()" [index]="index()" />
       </section>
     </div>
 }

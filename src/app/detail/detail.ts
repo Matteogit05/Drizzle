@@ -8,7 +8,7 @@ import { DatePipe } from '@angular/common'
 import { WeatherCodeMapper } from '../services/wc-mapper'
 import { MatButtonModule } from '@angular/material/button'
 import { MatTooltipModule } from '@angular/material/tooltip'
-import { DetailedResponse } from '../models/weather-model'
+import { DetailedResponse, DetailedResponseType } from '../models/weather-model'
 
 @Component({
   imports: [DatePipe, RouterLink, MatTooltipModule, MatButtonModule],
@@ -25,7 +25,18 @@ export class Detail {
 
   isLoading = signal(true)
   isDataInRange = signal(true)
-  detailsData: WritableSignal<DetailedResponse | null> = signal(null)
+  detailsData: WritableSignal<DetailedResponseType | null> = signal(null)
+
+  data = computed(() => {
+    const data = this.detailsData()
+    if (data == undefined) {return undefined}
+    const result = DetailedResponse.safeParse(data)
+    if (result.success) {return result.data}
+    else {
+      console.log(result.error.issues)
+      return undefined
+    }
+  })
 
   private detailedResponse$: Subject<void> = new Subject<void>()
 
@@ -42,26 +53,26 @@ export class Detail {
   canGoBack = computed(() => this.dateIndex() > 0)
   canGoForward = computed(() => this.dateIndex() >= 0 && this.dateIndex() < this.dates.length - 1)
 
-  time = computed(() => this.detailsData()!.daily.time)
+  time = computed(() => this.data()!.daily.time)
   weatherCode = computed(() =>
-    this.weatherCodeMapper.getWeatherCode(this.detailsData()!.daily.weather_code[0]),
+    this.weatherCodeMapper.getWeatherCode(this.data()!.daily.weather_code[0]),
   )
-  maxTemperature = computed(() => this.detailsData()?.daily.temperature_2m_max)
-  minTemperature = computed(() => this.detailsData()!.daily.temperature_2m_min)
+  maxTemperature = computed(() => this.data()?.daily.temperature_2m_max)
+  minTemperature = computed(() => this.data()?.daily.temperature_2m_min)
 
-  sunrise = computed(() => this.detailsData()!.daily.sunrise)
-  sunset = computed(() => this.detailsData()!.daily.sunset)
+  sunrise = computed(() => this.data()!.daily.sunrise)
+  sunset = computed(() => this.data()!.daily.sunset)
   daylight = computed(() => {
-    const totalSeconds = this.detailsData()!.daily.daylight_duration
-    const hours = Math.floor(totalSeconds / 3600)
-    const minutes = Math.floor((totalSeconds % 3600) / 60)
+    const totalSeconds = this.data()!.daily.daylight_duration
+    const hours = Math.floor(totalSeconds[0] / 3600)
+    const minutes = Math.floor((totalSeconds[0] % 3600) / 60)
 
     return `${hours}h ${minutes.toString().padStart(2, '0')}min`
   })
-  moonrise = computed(() => this.detailsData()!.daily.moonrise)
-  moonset = computed(() => this.detailsData()!.daily.moonset)
+  moonrise = computed(() => this.data()!.daily.moonrise)
+  moonset = computed(() => this.data()!.daily.moonset)
   moonPhase = computed(() => {
-    const fraction = this.detailsData()!.daily.moon_phase
+    const fraction = this.data()!.daily.moon_phase
     const phases = [
       'New Moon',
       'Waxing crescent',
@@ -74,24 +85,24 @@ export class Detail {
       'New Moon',
     ]
 
-    return phases[Math.round(fraction * 8)]
+    return phases[Math.round(fraction[0] * 8)]
   })
-  precProb = computed(() => this.detailsData()!.daily.precipitation_probability_max)
-  rainSum = computed(() => this.detailsData()!.daily.rain_sum)
-  windSpeed = computed(() => this.detailsData()!.daily.wind_speed_10m_mean)
+  precProb = computed(() => this.data()!.daily.precipitation_probability_max)
+  rainSum = computed(() => this.data()!.daily.rain_sum)
+  windSpeed = computed(() => this.data()!.daily.wind_speed_10m_mean)
   windDirection = computed(() => {
-    const degrees = this.detailsData()!.daily.wind_direction_10m_dominant[0]
+    const degrees = this.data()!.daily.wind_direction_10m_dominant[0]
     const normalizedDegrees = ((degrees % 360) + 360) % 360
     const directions = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
 
     return directions[Math.round(normalizedDegrees / 45) % directions.length]
   })
-  relativeHumidity = computed(() => this.detailsData()!.daily.relative_humidity_2m_mean)
-  surfacePressure = computed(() => this.detailsData()!.daily.surface_pressure_mean)
+  relativeHumidity = computed(() => this.data()!.daily.relative_humidity_2m_mean)
+  surfacePressure = computed(() => this.data()!.daily.surface_pressure_mean)
   visibilityMean = computed(() =>
-    (this.detailsData()!.daily.visibility_mean[0] / 1000).toString().slice(0, 3),
+    (this.data()!.daily.visibility_mean[0] / 1000).toString().slice(0, 5),
   )
-  cloudCover = computed(() => this.detailsData()!.daily.cloud_cover_mean)
+  cloudCover = computed(() => this.data()!.daily.cloud_cover_mean)
 
   constructor() {
     effect(() => {

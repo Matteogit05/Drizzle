@@ -1,6 +1,6 @@
 import { Component, input, computed, output, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { WeatherResponse } from '../models/weather-model';
+import { WeatherResponse, WeatherResponseType } from '../models/weather-model';
 import { RouterLink } from '@angular/router';
 import { WeatherCodeMapper } from '../services/wc-mapper';
 
@@ -11,7 +11,7 @@ import { WeatherCodeMapper } from '../services/wc-mapper';
   templateUrl: './card.html',
 })
 export class Card {
-  weatherData = input<WeatherResponse>()
+  weatherData = input<WeatherResponseType>()
   index = input.required<number>()
 
   broadcaster = output<any>()

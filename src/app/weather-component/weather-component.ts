@@ -5,6 +5,7 @@ import { Card } from '../card/card'
 import { WeatherCodeMapper } from '../services/wc-mapper'
 import { DatePipe } from '@angular/common';
 import { z } from 'zod'
+import { WeatherResponse } from '../models/weather-model'
 
 @Component({
   imports: [DailyGraph, Card, DatePipe],
@@ -26,23 +27,35 @@ export class WeatherComponent {
   weatherService = inject(WeatherService)
   response = this.weatherService.getData(this.lat, this.lon)
 
-  actualLatitude = computed(() => this.response.value()!.latitude)
-  actualLongitude = computed(() => this.response.value()!.longitude)
-  altitude = computed(() => this.response.value()!.elevation)
+  data = computed(() => {
+    const data = this.response.value()
+    if (data == undefined) {return undefined}
+    const result = WeatherResponse.safeParse(data)
+    if (result.success) {
+      return result.data
+    } else {
+      console.log(result.error.issues)
+      return undefined
+    }
+  })
+
+  actualLatitude = computed(() => this.data()?.latitude)
+  actualLongitude = computed(() => this.data()?.longitude)
+  altitude = computed(() => this.data()?.elevation)
   weatherCode = computed(() =>
-    this.weatherCodeMapper.getWeatherCode(this.response.value()!.daily.weather_code[0]),
+    this.weatherCodeMapper.getWeatherCode(this.data()!.daily.weather_code[0]),
   )
   currentWeatherCode = computed(() =>
-    this.weatherCodeMapper.getWeatherCode(this.response.value()!.current.weather_code),
+    this.weatherCodeMapper.getWeatherCode(this.data()!.current.weather_code),
   )
-  currentTemperature = computed(() => this.response.value()!.current.temperature_2m)
-  maxTemperature = computed(() => this.response.value()!.daily.temperature_2m_max)
-  minTemperature = computed(() => this.response.value()!.daily.temperature_2m_min)
-  precProb = computed(() => this.response.value()!.daily.precipitation_probability_max)
-  sunrise = computed(() => this.response.value()!.daily.sunrise)
-  sunset = computed(() => this.response.value()!.daily.sunset)
-  currentTime = computed(() => this.response.value()!.current.time)
-  date = computed(() => this.response.value()!.daily.time)
+  currentTemperature = computed(() => this.data()?.current.temperature_2m)
+  maxTemperature = computed(() => this.data()!.daily.temperature_2m_max)
+  minTemperature = computed(() => this.data()!.daily.temperature_2m_min)
+  precProb = computed(() => this.data()!.daily.precipitation_probability_max)
+  sunrise = computed(() => this.data()!.daily.sunrise)
+  sunset = computed(() => this.data()!.daily.sunset)
+  currentTime = computed(() => this.data()?.current.time)
+  date = computed(() => this.data()?.daily.time)
 
   days = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 

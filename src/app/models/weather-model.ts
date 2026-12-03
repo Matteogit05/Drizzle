@@ -1,53 +1,59 @@
-export interface WeatherResponse{
-  latitude: number
-  longitude: number
-  elevation: number
-  daily: {
-    sunrise: string[],
-    sunset: string[],
-    weather_code: number[],
-    temperature_2m_max: number[],
-    temperature_2m_min: number[],
-    precipitation_probability_max: number[],
-    time: string[]
-  }
-  hourly: {
-    temperature_2m: number[],
-    precipitation_probability: [],
-    rain: [],
-    weather_code: number[],
-    cloud_cover: [],
-    time: string[]
-  }
-  current: {
-    temperature_2m: number,
-    time: string,
-    weather_code: number
-  }
-}
+import { z, ZodError } from 'zod'
 
-export interface DetailedResponse {
-  daily: {
-    time: string[],
-    weather_code: number[],
-    temperature_2m_max: number[],
-    temperature_2m_min: number[],
-    sunrise: string[],
-    sunset: string[],
-    daylight_duration: number,
-    moonrise: string[],
-    moonset: string[],
-    moon_phase: number,
-    precipitation_probability_max: number[],
-    rain_sum: number,
-    wind_direction_10m_dominant: number[],
-    visibility_mean: number[],
-    cloud_cover_mean: number[],
-    relative_humidity_2m_mean: number[],
-    surface_pressure_mean: number[],
-    wind_speed_10m_mean: number[]
-  }
-}
+export const WeatherResponse = z.object({
+  latitude: z.number(),
+  longitude: z.number(),
+  elevation: z.number(),
+  daily: z.object({
+    sunrise: z.array(z.string()),
+    sunset: z.array(z.string()),
+    weather_code: z.array(z.number()),
+    temperature_2m_max: z.array(z.number()),
+    temperature_2m_min: z.array(z.number()),
+    precipitation_probability_max: z.array(z.number().nullable()),
+    time: z.array(z.string())
+  }),
+  hourly: z.object({
+    temperature_2m: z.array(z.number()),
+    precipitation_probability: z.array(z.number().nullable()),
+    rain: z.array(z.number()),
+    weather_code: z.array(z.number()),
+    cloud_cover: z.array(z.number()),
+    time: z.array(z.string())
+  }),
+  current: z.object({
+    temperature_2m: z.number(),
+    time: z.string(),
+    weather_code: z.number()
+  })
+})
+
+export type WeatherResponseType = z.infer<typeof WeatherResponse>
+
+export const DetailedResponse = z.object({
+  daily: z.object({
+    time: z.array(z.string()),
+    weather_code: z.array(z.number()),
+    temperature_2m_max: z.array(z.number()),
+    temperature_2m_min: z.array(z.number()),
+    sunrise: z.array(z.string()),
+    sunset: z.array(z.string()),
+    daylight_duration: z.array(z.number()),
+    moonrise: z.array(z.string().nullable()),
+    moonset: z.array(z.string().nullable()),
+    moon_phase: z.array(z.number()),
+    precipitation_probability_max: z.array(z.number().nullable()),
+    rain_sum: z.array(z.number()),
+    wind_direction_10m_dominant: z.array(z.number()),
+    visibility_mean: z.array(z.number()),
+    cloud_cover_mean: z.array(z.number()),
+    relative_humidity_2m_mean: z.array(z.number()),
+    surface_pressure_mean: z.array(z.number()),
+    wind_speed_10m_mean: z.array(z.number())
+  })
+})
+
+export type DetailedResponseType = z.infer<typeof DetailedResponse>
 
 /*
   "daily_units": {

@@ -6,7 +6,7 @@ import { GridComponent, TitleComponent, TooltipComponent, LegendComponent } from
 import { CanvasRenderer } from 'echarts/renderers';
 echarts.use([BarChart, LineChart, GridComponent, CanvasRenderer, TitleComponent, TooltipComponent, LegendComponent]);
 import { EChartsCoreOption } from 'echarts/core';
-import { WeatherResponse } from '../models/weather-model';
+import { WeatherResponse, WeatherResponseType } from '../models/weather-model';
 
 @Component({
   imports: [NgxEchartsDirective],
@@ -16,7 +16,7 @@ import { WeatherResponse } from '../models/weather-model';
   providers: [provideEchartsCore({ echarts })]
 })
 export class DailyGraph {
-  weatherData = input<WeatherResponse>()
+  weatherData = input<WeatherResponseType>()
   index = input<number>(0)
 
   chartOption = computed<EChartsCoreOption>(() => {
