@@ -1,11 +1,12 @@
-import { Component, input, signal, inject, computed, ElementRef, viewChild, WritableSignal } from '@angular/core'
+import { Component, input, signal, inject, computed, ElementRef, viewChild } from '@angular/core'
 import { WeatherService } from '../services/weather-service'
 import { DailyGraph } from '../daily-graph/daily-graph'
 import { Card } from '../card/card'
 import { WeatherCodeMapper } from '../services/wc-mapper'
 import { DatePipe } from '@angular/common';
-import { z } from 'zod'
-import { WeatherResponse } from '../models/weather-model'
+import { toObservable, toSignal } from '@angular/core/rxjs-interop'
+import { combineLatest, startWith, switchMap } from 'rxjs'
+
 
 @Component({
   imports: [DailyGraph, Card, DatePipe],
@@ -25,37 +26,31 @@ export class WeatherComponent {
   canScrollDown = signal(true)
 
   weatherService = inject(WeatherService)
-  response = this.weatherService.getData(this.lat, this.lon)
+  dataParsed = toSignal(combineLatest([
+    toObservable(this.lat),
+    toObservable(this.lon)
+  ]).pipe(
+    switchMap(([lat, lon]) => this.weatherService.getDataObs(lat, lon)),
+    startWith(null)
+  ))
 
-  data = computed(() => {
-    const data = this.response.value()
-    if (data == undefined) {return undefined}
-    const result = WeatherResponse.safeParse(data)
-    if (result.success) {
-      return result.data
-    } else {
-      console.log(result.error.issues)
-      return undefined
-    }
-  })
-
-  actualLatitude = computed(() => this.data()?.latitude)
-  actualLongitude = computed(() => this.data()?.longitude)
-  altitude = computed(() => this.data()?.elevation)
+  actualLatitude = computed(() => this.dataParsed()?.latitude)
+  actualLongitude = computed(() => this.dataParsed()?.longitude)
+  altitude = computed(() => this.dataParsed()?.elevation)
   weatherCode = computed(() =>
-    this.weatherCodeMapper.getWeatherCode(this.data()!.daily.weather_code[0]),
+    this.weatherCodeMapper.getWeatherCode(this.dataParsed()!.daily.weather_code[0]),
   )
   currentWeatherCode = computed(() =>
-    this.weatherCodeMapper.getWeatherCode(this.data()!.current.weather_code),
+    this.weatherCodeMapper.getWeatherCode(this.dataParsed()!.current.weather_code),
   )
-  currentTemperature = computed(() => this.data()?.current.temperature_2m)
-  maxTemperature = computed(() => this.data()!.daily.temperature_2m_max)
-  minTemperature = computed(() => this.data()!.daily.temperature_2m_min)
-  precProb = computed(() => this.data()!.daily.precipitation_probability_max)
-  sunrise = computed(() => this.data()!.daily.sunrise)
-  sunset = computed(() => this.data()!.daily.sunset)
-  currentTime = computed(() => this.data()?.current.time)
-  date = computed(() => this.data()?.daily.time)
+  currentTemperature = computed(() => this.dataParsed()?.current.temperature_2m)
+  maxTemperature = computed(() => this.dataParsed()!.daily.temperature_2m_max)
+  minTemperature = computed(() => this.dataParsed()!.daily.temperature_2m_min)
+  precProb = computed(() => this.dataParsed()!.daily.precipitation_probability_max)
+  sunrise = computed(() => this.dataParsed()!.daily.sunrise)
+  sunset = computed(() => this.dataParsed()!.daily.sunset)
+  currentTime = computed(() => this.dataParsed()?.current.time)
+  date = computed(() => this.dataParsed()?.daily.time)
 
   days = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 
@@ -84,8 +79,8 @@ export class WeatherComponent {
     const container = this.carousel()?.nativeElement
     if (!container) return
 
-    this.canScrollUp.set(container.scrollTop > 0)
+    this.canScrollUp.set(container.scrollTop > 1)
     const maxScroll = container.scrollHeight - container.clientHeight
-    this.canScrollDown.set(Math.ceil(container.scrollTop) < maxScroll)
+    this.canScrollDown.set(container.scrollTop < maxScroll - 2)
   }
 }

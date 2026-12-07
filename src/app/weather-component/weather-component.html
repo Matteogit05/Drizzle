@@ -1,10 +1,4 @@
-@if (response.isLoading()) {
-    <p id="is-loading">Data is loading, hold...</p>
-}
-@else if (response.error()) {
-    <p>Error</p>
-}
-@else if (response.value()) {
+@if (dataParsed()) {
     <div class="main-section-container">
         <div class="main-section-box" id="welcome-section-box">
           <h1>Welcome</h1>
@@ -41,7 +35,7 @@
           <button class="nav-btn" (click)="scrollCarousel(-1)" [disabled]="!canScrollUp()" ><span class="nav-arrow">&#10094;</span></button>
           <div id="card-flex-div" #carouselContainer (scroll)="checkScroll()">
             @for (d of days; track $index) {
-              <app-card [weatherData]="data()" [index]="d" (broadcaster)="receiveIndex($event)" />
+              <app-card [weatherData]="dataParsed() ?? undefined" [index]="d" (broadcaster)="receiveIndex($event)" />
             }
           </div>
           <button class="nav-btn" (click)="scrollCarousel(1)" [disabled]="!canScrollDown()" ><span class="nav-arrow">&#10095;</span></button>
@@ -49,7 +43,9 @@
       </aside>
 
       <section class="graph-section">
-        <app-daily-graph id="graph" [weatherData]="data()" [index]="index()" />
+        <app-daily-graph id="graph" [weatherData]="dataParsed() ?? undefined" [index]="index()" />
       </section>
     </div>
+} @else {
+  <p id="is-loading">Data is loading, hold...</p>
 }
