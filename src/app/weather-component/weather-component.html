@@ -17,13 +17,13 @@
             <div class="box-container">
                 <div class="box">
                     <p id="wc">{{ weatherCode() }}</p>
-                    <p class="max-min" id="max"><img id="arrow-icon-up" src="/caret-arrow-up.png" alt="arrow icon up" />{{ maxTemperature()[0] }} °C</p>
-                    <p class="max-min"><img id="arrow-icon-down" src="/down.png" alt="arrow icon down" />{{ minTemperature()[0] }} °C</p>
+                    <p class="max-min" id="max"><img id="arrow-icon-up" src="/caret-arrow-up.png" alt="arrow icon up" />{{ maxTemperature()?.[0] }} °C</p>
+                    <p class="max-min"><img id="arrow-icon-down" src="/down.png" alt="arrow icon down" />{{ minTemperature()?.[0] }} °C</p>
                 </div>
                 <div class="box">
-                    <p id="prec-prob">@if (precProb()[0] == null) {N/A} @else {{{ precProb()[0] }}} % <img id="raindrop" src="/raindrop.png" alt="raindrop"></p>
-                    <p class="rise-set">{{ sunrise()[0] | date: 'HH:mm' }} <img class="rise-set-icon" src="/sunrise.png" alt="sunrise"></p>
-                    <p class="rise-set">{{ sunset()[0] | date: 'HH:mm' }} <img class="rise-set-icon" src="/sunset.png" alt="sunset"></p>
+                    <p id="prec-prob">@if (precProb()?.[0] == null) {N/A} @else {{{ precProb()?.[0] }}} % <img id="raindrop" src="/raindrop.png" alt="raindrop"></p>
+                    <p class="rise-set">{{ sunrise()?.[0] | date: 'HH:mm' }} <img class="rise-set-icon" src="/sunrise.png" alt="sunrise"></p>
+                    <p class="rise-set">{{ sunset()?.[0] | date: 'HH:mm' }} <img class="rise-set-icon" src="/sunset.png" alt="sunset"></p>
                 </div>
             </div>
         </div>

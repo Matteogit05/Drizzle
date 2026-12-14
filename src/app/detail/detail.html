@@ -10,7 +10,7 @@
   @else {
     <div class="main-section-div-box">
       @if (isDataInRange()) {
-        <h1>Forecast details of {{ time()[0] | date: 'dd/MM' }}</h1>
+        <h1>Forecast details of {{ time()?.[0] | date: 'dd/MM' }}</h1>
       }
     </div>
   }
@@ -74,11 +74,11 @@
         </div>
         <div class="detail-data">
           <div class="label">Sunrise</div>
-          @if (isLoading()) {<div class="label-skeleton"></div>} @else {<div>{{ sunrise()[0] | date: 'HH:mm'}}</div>}
+          @if (isLoading()) {<div class="label-skeleton"></div>} @else {<div>{{ sunrise()?.[0] | date: 'HH:mm'}}</div>}
         </div>
         <div class="detail-data">
           <div class="label">Sunset</div>
-          @if (isLoading()) {<div class="label-skeleton"></div>} @else {<div>{{ sunset()[0] | date: 'HH:mm'}}</div>}
+          @if (isLoading()) {<div class="label-skeleton"></div>} @else {<div>{{ sunset()?.[0] | date: 'HH:mm'}}</div>}
         </div>
         <div class="detail-data">
           <div class="label">Daylight</div>
@@ -87,10 +87,10 @@
         <div class="detail-data">
           <div class="label">Moonrise</div>
           @if (isLoading()) {<div class="label-skeleton"></div>} @else {
-            @if (moonrise()[0] === null) {
+            @if (moonrise()?.[0] === null) {
               <div>N/A</div>
             } @else {
-              <div>{{ moonrise()[0] | date: 'HH:mm' }}</div>
+              <div>{{ moonrise()?.[0] | date: 'HH:mm' }}</div>
             }
           }
         </div>
@@ -99,11 +99,11 @@
           @if (isLoading()) {
             <div class="label-skeleton"></div>
           } @else {
-            @if (moonset()[0] === null) {
+            @if (moonset()?.[0] === null) {
               <div>N/A</div>
             }
             @else {
-              <div>{{ moonset()[0] | date: 'HH:mm' }}</div>
+              <div>{{ moonset()?.[0] | date: 'HH:mm' }}</div>
             }
           }
         </div>

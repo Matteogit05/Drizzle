@@ -37,18 +37,42 @@ export class WeatherComponent {
   actualLatitude = computed(() => this.dataParsed()?.latitude)
   actualLongitude = computed(() => this.dataParsed()?.longitude)
   altitude = computed(() => this.dataParsed()?.elevation)
-  weatherCode = computed(() =>
-    this.weatherCodeMapper.getWeatherCode(this.dataParsed()!.daily.weather_code[0]),
-  )
-  currentWeatherCode = computed(() =>
-    this.weatherCodeMapper.getWeatherCode(this.dataParsed()!.current.weather_code),
-  )
+  weatherCode = computed(() => {
+    const parsed = this.dataParsed()
+    if (!parsed) return
+    return this.weatherCodeMapper.getWeatherCode(parsed.daily.weather_code[0])
+  })
+  currentWeatherCode = computed(() => {
+    const parsed = this.dataParsed()
+    if (!parsed) return
+    return this.weatherCodeMapper.getWeatherCode(parsed.current.weather_code)
+  })
   currentTemperature = computed(() => this.dataParsed()?.current.temperature_2m)
-  maxTemperature = computed(() => this.dataParsed()!.daily.temperature_2m_max)
-  minTemperature = computed(() => this.dataParsed()!.daily.temperature_2m_min)
-  precProb = computed(() => this.dataParsed()!.daily.precipitation_probability_max)
-  sunrise = computed(() => this.dataParsed()!.daily.sunrise)
-  sunset = computed(() => this.dataParsed()!.daily.sunset)
+  maxTemperature = computed(() => {
+    const parsed = this.dataParsed()
+    if (!parsed) return
+    return parsed.daily.temperature_2m_max
+  })
+  minTemperature = computed(() => {
+    const parsed = this.dataParsed()
+    if (!parsed) return
+    return parsed.daily.temperature_2m_min
+  })
+  precProb = computed(() => {
+    const parsed = this.dataParsed()
+    if (!parsed) return
+    return parsed.daily.precipitation_probability_max
+  })
+  sunrise = computed(() => {
+    const parsed = this.dataParsed()
+    if (!parsed) return
+    return parsed.daily.sunrise
+  })
+  sunset = computed(() => {
+    const parsed = this.dataParsed()
+    if (!parsed) return
+    return parsed.daily.sunset
+  })
   currentTime = computed(() => this.dataParsed()?.current.time)
   date = computed(() => this.dataParsed()?.daily.time)
 

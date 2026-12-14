@@ -18,11 +18,15 @@ export class Card {
 
   weatherCodeMapper = inject(WeatherCodeMapper)
 
-  weatherCode = computed(() => this.weatherCodeMapper.getWeatherCode(this.weatherData()!.daily.weather_code[this.index()]))
-  precProb = computed(() => this.weatherData()!.daily.precipitation_probability_max[this.index()])
-  maxTemperature = computed(() => this.weatherData()!.daily.temperature_2m_max[this.index()])
-  minTemperature = computed(() => this.weatherData()!.daily.temperature_2m_min[this.index()])
-  weekDate = computed(() => this.weatherData()!.daily.time[this.index()])
+  weatherCode = computed(() => {
+    const weatherData = this.weatherData()
+    if (!weatherData) return
+    return this.weatherCodeMapper.getWeatherCode(weatherData.daily.weather_code[this.index()])
+  })
+  precProb = computed(() => this.weatherData()?.daily.precipitation_probability_max[this.index()])
+  maxTemperature = computed(() => this.weatherData()?.daily.temperature_2m_max[this.index()])
+  minTemperature = computed(() => this.weatherData()?.daily.temperature_2m_min[this.index()])
+  weekDate = computed(() => this.weatherData()?.daily.time[this.index()])
 
   onClick(){
     this.broadcaster.emit(this.index())
