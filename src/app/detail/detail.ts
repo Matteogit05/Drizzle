@@ -1,5 +1,5 @@
 import { Component, inject, computed, signal, WritableSignal, effect } from '@angular/core'
-import { toSignal } from '@angular/core/rxjs-interop'
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop'
 import { debounceTime, map, Subject, switchMap, tap } from 'rxjs'
 import { WeatherService } from '../services/weather-service'
 import { StorageService } from '../services/storage-service'
@@ -135,7 +135,8 @@ export class Detail {
       .pipe(
         tap(() => this.isLoading.set(true)),
         debounceTime(800),
-        switchMap(() => this.weatherService.getDetailDataObs(this.lat, this.lon, this.date))
+        switchMap(() => this.weatherService.getDetailDataObs(this.lat, this.lon, this.date)),
+        takeUntilDestroyed(),
       )
       .subscribe((value) => {
         this.detailsData.set(value)

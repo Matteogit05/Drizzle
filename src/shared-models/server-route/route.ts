@@ -33,7 +33,7 @@ class RouteProto {
           daily: ['weather_code', 'daylight_duration', 'temperature_2m_max', 'rain_sum', 'temperature_2m_min', 'sunset', 'sunrise', 'moonset', 'moonrise', 'moon_phase', 'precipitation_probability_max', 'wind_direction_10m_dominant', 'visibility_mean', 'cloud_cover_mean', 'relative_humidity_2m_mean', 'surface_pressure_mean', 'wind_speed_10m_mean'].join(','),
           models: 'ecmwf_ifs',
           timezone: 'auto',
-          end_date: date,
+          end_date: this.p.date(),
           start_date: date
         })}
     }
